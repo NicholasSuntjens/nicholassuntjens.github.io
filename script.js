@@ -31,5 +31,25 @@ function matchImageHeights() {
   });
 }
 
-window.addEventListener('load', matchImageHeights);
+async function loadSections() {
+  const spots = [...document.querySelectorAll('[data-include]')];
+
+  await Promise.all(spots.map(async spot => {
+    const file = spot.dataset.include;
+    const response = await fetch(file, { cache: 'no-cache' });
+    if (!response.ok) return console.error(`Could not load ${file}`);
+    spot.outerHTML = await response.text();
+  }));
+
+  // wait for the new images before sizing them
+  await Promise.all([...document.images].map(img => img.complete ||
+    new Promise(done => { img.onload = img.onerror = done; })));
+  matchImageHeights();
+
+  // keeps links like /#cadgallery working
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+loadSections();
+
 window.addEventListener('resize', matchImageHeights);
