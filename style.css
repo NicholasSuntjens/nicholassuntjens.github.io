@@ -531,7 +531,7 @@
         margin: 0;
       }
       
-      /* mobile multi-image formating*/
+/* mobile multi-image formating*/
       @media(max-width:800px){
          
          .project-images-three {
@@ -563,7 +563,7 @@
       }
 
 
- /*cad section formating*/   
+   /*cad section formating*/   
       .cad-layout {
         display: grid;
         grid-template-columns: 1.2fr 1fr;
@@ -598,7 +598,7 @@
         }
       }
 
-      /* project info section */
+/* project info section */
       .project-info {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -665,3 +665,13 @@
       border-top: 1px solid #2a2a2a;
       margin-top: 40px;
     }
+
+/* subtitles that split a section into categories */
+   .project-subtitle {
+     margin: 30px 0 10px;
+     font-size: 20px;
+     font-weight: 500;
+     color: #999;
+     padding-bottom: 8px;
+     border-bottom: 1px solid rgba(255,255,255,.10);
+   }
